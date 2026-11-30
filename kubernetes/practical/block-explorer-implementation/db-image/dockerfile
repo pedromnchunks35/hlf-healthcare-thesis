@@ -1,0 +1,12 @@
+FROM postgres:latest
+
+ENV POSTGRES_PASSWORD <PASSWORD>
+
+ENV POSTGRES_USER root
+
+ENV POSTGRES_DB hlf-network
+
+COPY init.sql /docker-entrypoint-initdb.d/
+
+
+RUN chmod +r /docker-entrypoint-initdb.d/init.sql

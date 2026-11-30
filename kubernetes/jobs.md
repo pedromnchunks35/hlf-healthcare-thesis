@@ -1,0 +1,6 @@
+![Jobs 1](../assets/jobs1.jpg)
+![Jobs 2](../assets/jobs2.jpg)
+![Jobs 3](../assets/jobs3.jpg)
+![Jobs 4](../assets/job4.jpg)
+![Jobs 5](../assets/job5.jpg)
+![Jobs final](../assets/jobs-final.jpg)

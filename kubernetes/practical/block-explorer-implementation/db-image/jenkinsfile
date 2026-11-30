@@ -1,0 +1,43 @@
+pipeline{
+    agent{
+        node{
+            label 'default'
+        }
+    }
+    environment {
+        KUBECONFIG = "/etc/kubernetes/hospital.conf";
+        DB_APP_LOCATION='/run/media/pedromn35/disk2-home/projects/LoadBalancingLocally/kubernetes/practical/block-explorer-implementation/db-image'
+        YAML_FILES_LOCATION='/run/media/pedromn35/disk2-home/projects/hospital-installation-kubernetes/Benchmarking/kubernetes-network/kuber-components'
+    }
+    stages{
+        stage('Tests'){
+            steps{
+                sh '''
+                echo =========================================No tests===========================================================
+                '''
+               
+                }
+        }
+        stage('Build images'){
+            steps{
+                    sh '''
+                    cd $DB_APP_LOCATION
+                    docker build -t pedrosilvamnchunks/bdbpostgresqlexplorer:latest .
+                    '''
+                 }
+        }
+        stage('Publish image'){
+            steps{
+                sh 'docker push pedrosilvamnchunks/bdbpostgresqlexplorer:latest';
+            }
+        }
+        stage('Run the new images on the cluster'){
+            steps{
+                sh '''
+                cd $YAML_FILES_LOCATION
+                ./clear-dbpostgresexplorer.sh
+                '''
+            }
+        }
+    }
+}

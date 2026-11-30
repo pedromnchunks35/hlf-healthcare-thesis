@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: orgx-peer1-couch
+  labels:
+     # MULTI-CLIENT USEFUL LABELS
+    type-component: couch
+    name-component: orgx-peer1-couch
+    msp: OrgxMSP
+spec:
+  selector:
+    service: orgx-peer1-couch
+  ports:
+    - protocol: TCP
+      name: tcp
+      port: 80
+      targetPort: 5984
+  type: ClusterIP

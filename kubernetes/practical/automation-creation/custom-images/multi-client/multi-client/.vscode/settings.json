@@ -1,0 +1,5 @@
+{
+    "go.buildFlags": [
+        "-ldflags=-X=google.golang.org/protobuf/reflect/protoregistry.conflictPolicy=warn"
+    ]
+}

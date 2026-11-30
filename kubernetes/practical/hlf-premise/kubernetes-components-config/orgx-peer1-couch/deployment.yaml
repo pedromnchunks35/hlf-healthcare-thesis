@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orgx-peer1-couch-deployment
+  labels:
+     # MULTI-CLIENT USEFUL LABELS
+    type-component: couch
+    name-component: orgx-peer1-couch
+    msp: OrgxMSP
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      deployment: orgx-peer1-couch
+  template:
+    metadata:
+      labels:
+        deployment: orgx-peer1-couch
+        service: orgx-peer1-couch
+    spec:
+      containers:
+        - name: orgx-peer1-couch-container
+          image: couchdb
+          env:
+            - name: COUCHDB_BIND_ADDRESS
+              value: "0.0.0.0"
+            - name: COUCHDB_USER
+              value: admin
+            - name: COUCHDB_PASSWORD
+              value: "<PASSWORD>"
+          volumeMounts:
+            - mountPath: "/opt/couchdb/data"
+              name: orgx-peer1-couch-volume
+          lifecycle:
+            postStart:
+              exec:
+                command:
+                  - "/bin/sh"
+                  - "-c"
+                  - "sleep 30s"
+                  - "curl -X PUT http://admin:<PASSWORD>@orgx-peer1-couch/_users"
+                  - "curl -X PUT http://admin:<PASSWORD>@orgx-peer1-couch/_replicator"
+                  - "curl -X PUT http://admin:<PASSWORD>@orgx-peer1-couch/_global_changes"
+      volumes:
+        - name: orgx-peer1-couch-volume
+          persistentVolumeClaim:
+            claimName: pvc-orgx-peer1-couch

@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: hlf-network-haproxy-ingress
+  annotations:
+    load-balance: random
+spec:
+  ingressClassName: haproxy
+  rules:
+  - host: "hlf-network"
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: load-balancing-service
+            port:
+              number: 30003

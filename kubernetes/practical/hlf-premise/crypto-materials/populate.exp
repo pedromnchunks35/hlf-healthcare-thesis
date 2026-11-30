@@ -1,0 +1,16 @@
+#!/usr/bin/expect -f
+spawn ./populateOrgxOrderer.exp
+interact
+wait
+spawn ./populateOrgyOrderer.exp
+interact
+wait
+spawn ./populateOrgzOrderer.exp
+interact
+wait
+spawn ./populateOrgxPeerOne.exp
+interact
+wait
+spawn ./populateOrgyPeerOne.exp
+interact
+wait

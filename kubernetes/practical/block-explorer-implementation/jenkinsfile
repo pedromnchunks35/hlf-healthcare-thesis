@@ -1,0 +1,46 @@
+pipeline{
+    agent{
+        node{
+            label 'default'
+        }
+    }
+    environment {
+        KUBECONFIG = "/etc/kubernetes/hospital.conf";
+        PATH="$PATH:/run/media/pedromn35/disk2-home/manually-installed-bins/fabric-samples/bin/:/run/media/pedromn35/disk2-home/manually-installed-bins/go/bin/";
+        BLOCKCHAIN_EXPLORER_APP_LOCATION='/run/media/pedromn35/disk2-home/projects/LoadBalancingLocally/kubernetes/practical/block-explorer-implementation'
+        YAML_FILES_LOCATION='/run/media/pedromn35/disk2-home/projects/hospital-installation-kubernetes/Benchmarking/kubernetes-network/kuber-components'
+    }
+    stages{
+        stage('Tests'){
+            steps{
+                sh '''
+                cd $BLOCKCHAIN_EXPLORER_APP_LOCATION
+                echo =========================================Testing the blockexplorer===========================================================
+                go test -v ./tests/...
+                '''
+               
+                }
+        }
+        stage('Build images'){
+            steps{
+                    sh '''
+                    cd $BLOCKCHAIN_EXPLORER_APP_LOCATION
+                    docker build -t pedrosilvamnchunks/blockexplorer:latest .
+                    '''
+                 }
+        }
+        stage('Publish image'){
+            steps{
+                sh 'docker push pedrosilvamnchunks/blockexplorer:latest';
+            }
+        }
+        stage('Run the new images on the cluster'){
+            steps{
+                sh '''
+                cd $YAML_FILES_LOCATION
+                ./clear-blockexplorer.sh
+                '''
+            }
+        }
+    }
+}

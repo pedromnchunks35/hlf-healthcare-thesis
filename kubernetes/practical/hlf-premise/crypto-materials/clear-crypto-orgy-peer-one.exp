@@ -1,0 +1,32 @@
+#!/usr/bin/expect -f
+set password "h0sp1talSA"
+set ORGY_PEER "/root/orgy-peer1"
+set MACHINE_70 "root@machine-2"
+
+spawn ssh $MACHINE_70 "rm -f -r  $ORGY_PEER/admin-msp/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait
+
+spawn ssh $MACHINE_70 "rm -f -r  $ORGY_PEER/admin-tls-msp/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait
+
+spawn ssh $MACHINE_70 "rm -f -r  $ORGY_PEER/msp/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait
+
+spawn ssh $MACHINE_70 "rm -f -r  $ORGY_PEER/tls-msp/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait

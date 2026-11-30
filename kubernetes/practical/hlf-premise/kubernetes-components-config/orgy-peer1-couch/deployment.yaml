@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orgy-peer1-couch-deployment
+  labels: 
+    # MULTI-CLIENT USEFUL LABELS
+    type-component: couch
+    name-component: orgy-peer1-couch
+    msp: OrgyMSP
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      deployment: orgy-peer1-couch
+  template:
+    metadata:
+      labels:
+        deployment: orgy-peer1-couch
+        service: orgy-peer1-couch
+    spec:
+      containers:
+        - name: orgy-peer1-couch-container
+          image: couchdb
+          env:
+            - name: COUCHDB_BIND_ADDRESS
+              value: "0.0.0.0"
+            - name: COUCHDB_USER
+              value: admin
+            - name: COUCHDB_PASSWORD
+              value: "<PASSWORD>"
+          volumeMounts:
+            - mountPath: "/opt/couchdb/data"
+              name: orgy-peer1-couch-volume
+          lifecycle:
+            postStart:
+              exec:
+                command:
+                  - "/bin/sh"
+                  - "-c"
+                  - "sleep 30s"
+                  - "curl -X PUT http://admin:<PASSWORD>@orgy-peer1-couch/_users"
+                  - "curl -X PUT http://admin:<PASSWORD>@orgy-peer1-couch/_replicator"
+                  - "curl -X PUT http://admin:<PASSWORD>@orgy-peer1-couch/_global_changes"
+      volumes:
+        - name: orgy-peer1-couch-volume
+          persistentVolumeClaim:
+            claimName: pvc-orgy-peer1-couch

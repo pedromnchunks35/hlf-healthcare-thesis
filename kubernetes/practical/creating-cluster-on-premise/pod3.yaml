@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod3-golf
+  labels:
+    private: pod3-golf-private
+    service: load-balancing
+spec:
+  containers:
+  - name: mysql-test-container
+    image: mysql:latest
+    env:
+      - name: MYSQL_ROOT_PASSWORD
+        value: "<PASSWORD>"

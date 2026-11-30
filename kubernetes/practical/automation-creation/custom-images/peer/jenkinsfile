@@ -1,0 +1,46 @@
+pipeline{
+    agent{
+        node{
+            label 'default'
+        }
+    }
+    environment {
+        KUBECONFIG = "/etc/kubernetes/admin_hospital.conf";
+        PATH="$PATH:/run/media/pedromn35/disk2-home/manually-installed-bins/fabric-samples/bin/:/run/media/pedromn35/disk2-home/manually-installed-bins/go/bin/";
+        PEER_APP_LOCATION='/run/media/pedromn35/disk2-home/projects/LoadBalancingLocally/kubernetes/practical/automation-creation/custom-images/peer/';
+        YAML_FILES_LOCATION='/run/media/pedromn35/disk2-home/projects/hospital-installation-kubernetes/Benchmarking/kubernetes-network/kuber-components'
+    }
+    stages{
+        stage('Tests'){
+            steps{
+                sh '''
+                cd $PEER_APP_LOCATION/peer-app/
+                echo =========================================Testing the peer side car automation container===========================================================
+                go test -v ./tests
+                '''
+               
+                }
+        }
+        stage('Build images'){
+            steps{
+                    sh '''
+                    cd $PEER_APP_LOCATION
+                    docker build -t pedrosilvamnchunks/peer-grpc:latest -f peer.Dockerfile .
+                    '''
+                 }
+        }
+        stage('Publish image'){
+            steps{
+                sh 'docker push pedrosilvamnchunks/peer-grpc:latest';
+            }
+        }
+        stage('Run the new images on the cluster'){
+            steps{
+                sh '''
+                cd $YAML_FILES_LOCATION
+                ./clear-peers.sh
+                '''
+            }
+        }
+    }
+}

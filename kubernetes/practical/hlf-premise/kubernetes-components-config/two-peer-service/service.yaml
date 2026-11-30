@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hlf-network
+spec:
+  type: NodePort
+  selector:
+    global-service: peer-load-balancing # Service shared by all the peers (note that every peer has the same port)
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7777
+      nodePort: 30008
+      name: tcp

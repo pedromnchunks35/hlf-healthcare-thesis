@@ -1,0 +1,17 @@
+network:
+  ## IP ADDRESS OF THE NETWORK GATEWAY WHICH IS A GATEWAY THAT CONNECTS TO ANY OF THE PEERS OF THE ORGANIZATION
+  network_gateway_ip: "hlf-network:80"
+  ## TLS CA CERT PATH
+  tls_ca_cert_path: "../msp/tlscacerts/tls-hlf-premise-tls-ca-30000.pem"
+  ## CLIENT CERT PATH
+  client_cert_path: "../msp/signcerts/cert.pem"
+  ## ORGMSP
+  org_msp: "OrgxMSP"
+  ## KEYSTORE CLIENT PATH (KEYSTORE DIRECTORY WHERE THE key.pem is present)
+  keystore_path: "../msp/keystore/"
+  ## CHANNELS
+  channels:
+    - channelObj:
+        channel_name: "channel1"
+        chaincodes:
+          - "basic"

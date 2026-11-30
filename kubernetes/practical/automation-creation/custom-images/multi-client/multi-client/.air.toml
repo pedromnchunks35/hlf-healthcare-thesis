@@ -1,0 +1,17 @@
+# .air.toml
+root = "."
+tmp_dir = "tmp"
+
+[build]
+cmd = "go build -ldflags '-X google.golang.org/protobuf/reflect/protoregistry.conflictPolicy=warn' -o myapp ./cmd"
+bin = "./myapp"
+delay = 1000
+stop_on_error = true
+kill_delay = 500
+
+[log]
+time = true
+
+[watcher]
+include_dir = ["."]
+exclude_dir = ["tmp", "vendor", "node_modules", "dist", "build", ".git"]

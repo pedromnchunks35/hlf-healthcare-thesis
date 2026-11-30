@@ -1,0 +1,20 @@
+# Use a specific version of the Golang image
+FROM golang
+
+# Set the working directory inside the container
+WORKDIR /app
+
+# Copy go.mod and go.sum files first to cache the dependencies
+COPY go.mod go.sum ./
+
+# Download dependencies
+RUN go mod download
+
+# Copy the rest of the source code to the container
+COPY . .
+
+# Build the application
+RUN go build -o myapp .
+
+# Set the default command to run the application
+CMD ["./myapp"]

@@ -1,0 +1,32 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run main",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${workspaceRoot}/cmd/main.go",
+            "console": "integratedTerminal",
+            "buildFlags": "-ldflags=-X=google.golang.org/protobuf/reflect/protoregistry.conflictPolicy=warn"
+        },
+        {
+            "name": "Run single test",
+            "type": "go",
+            "request": "launch",
+            "mode": "test",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "buildFlags": "-ldflags=-X=google.golang.org/protobuf/reflect/protoregistry.conflictPolicy=warn"
+        },
+        {
+            "name": "Debug single test",
+            "type": "go",
+            "request": "launch",
+            "mode": "debug",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "buildFlags": "-ldflags=-X=google.golang.org/protobuf/reflect/protoregistry.conflictPolicy=warn"
+        }
+    ]
+}

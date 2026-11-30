@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hlf-premise-tls-ca-pod
+  labels:
+    service: tls-ca
+spec:
+  containers:
+  - name: hls-premise-tls-ca-container
+    image: hyperledger/fabric-ca
+    env:
+      - name: FABRIC_CA_HOME
+        value: "/ca-config-files/"
+    volumeMounts:
+    - mountPath: "/ca-config-files/"
+      name: hls-premise-tls-ca-volume
+  volumes:
+  - name: hls-premise-tls-ca-volume
+    persistentVolumeClaim:
+      claimName: pvc-tls-ca

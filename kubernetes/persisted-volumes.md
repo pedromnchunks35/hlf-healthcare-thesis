@@ -1,0 +1,35 @@
+# Persistent volumes
+- Mechanism that abstracts how storage is provided and how it is consumed
+- There are 2 api resources:
+  - Persistent Volume (PV)
+    - Piece of storage in the cluster provisioned by an adm or dynamically provisioned using storage classes
+  - PersistentVolumeClaim (PVC)
+    - Request for storage by a user
+## Lifecycle of a volume and claim
+- Since the PV is a resource and PVC is the request of it, the following is the lifecycle for it:
+  - Provisioning
+    - static
+      - The cluster adm created a number of PVs
+      - Those are available for use by cluster users
+    - Dynamic
+      - When none of the static PVs match the PersistentVolumeClaim
+      - the cluster will try to allocate the PersistentVolumeClaim request dynamically based on the StorageClasses
+  - Binding
+    - The user creates or it has already (by dynamic provisioning) a PVC
+    - A control loop watches for PVCs, finds one that matches if possible and binds them together
+    - User gets always atleast what it requested which means it can also get volumes with huge capacity but less never
+    - Claims will remain unbound until matching a volume
+  - Using
+    - Pods use claims as volumes
+    - Cluster inspects the claim to find the bound volume and mounts it for the Pod
+## Access Modes
+- ReadWriteOnce
+  - Volume can be mounted as read-write by a single node
+  - Can allow multiple pods to access the volume when the pods are running on the same node
+- ReadOnlyMany
+  - Volume can be mounted as read-only by many nodes
+- ReadWriteMany
+  - Volume can be mounted as read-write by many nodes
+- ReadWriteOncePod
+  - Volume can be mounted as read-write by a single Pod
+  - Only one pod can write and read on it

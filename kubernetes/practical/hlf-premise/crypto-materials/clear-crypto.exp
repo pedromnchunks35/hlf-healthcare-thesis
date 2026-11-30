@@ -1,0 +1,17 @@
+#!/usr/bin/expect -f
+
+spawn ./clear-crypto-orgx-orderer.exp
+interact
+wait
+spawn ./clear-crypto-orgy-orderer.exp
+interact
+wait
+spawn ./clear-crypto-orgz-orderer.exp
+interact
+wait
+spawn ./clear-crypto-orgx-peer-one.exp
+interact
+wait
+spawn ./clear-crypto-orgy-peer-one.exp
+interact
+wait

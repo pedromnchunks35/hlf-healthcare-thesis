@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: pod1-corn-service
+spec:
+  selector:
+    private: pod1-corn-private
+  ports:
+    - protocol: TCP
+      port: 3306
+      targetPort: 3306

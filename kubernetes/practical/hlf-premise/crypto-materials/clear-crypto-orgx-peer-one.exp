@@ -1,0 +1,32 @@
+#!/usr/bin/expect -f
+set ORGX_PEER "/root/orgx-peer1"
+set password "h0sp1talSA"
+set MACHINE_69 "root@machine-1"
+
+spawn ssh $MACHINE_69 "rm -f -r  $ORGX_PEER/admin-msp/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait
+
+spawn ssh $MACHINE_69 "rm -f -r  $ORGX_PEER/admin-tls-msp/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait
+
+spawn ssh $MACHINE_69 "rm -f -r  $ORGX_PEER/msp/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait
+
+spawn ssh $MACHINE_69 "rm -f -r  $ORGX_PEER/tls-msp/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait

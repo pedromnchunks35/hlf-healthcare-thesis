@@ -1,0 +1,130 @@
+#!/usr/bin/expect -f
+set ORGX_PEER "root@machine-1:/root/orgx-peer1"
+set MACHINE_69 "root@machine-1"
+set password "h0sp1talSA"
+
+proc general_delay {} {
+    sleep 4
+}
+
+proc generate_orgx_peer1_admin_msp {ORGX_PEER password MACHINE_69} {
+set WORKSPACE $ORGX_PEER/admin-msp
+set WORKSPACE_WITHOUT_LOGIN /root/orgx-peer1/admin-msp
+
+spawn scp -r ./materials/cert/admin/ $WORKSPACE
+expect "password:"
+send "$password\r"
+interact
+wait 
+
+general_delay
+
+spawn scp -r ./yaml/msp/ $WORKSPACE
+expect "password:"
+send "$password\r"
+interact
+wait
+
+general_delay
+
+spawn ssh $MACHINE_69 "mv $WORKSPACE_WITHOUT_LOGIN/admin/* $WORKSPACE_WITHOUT_LOGIN/. && mv $WORKSPACE_WITHOUT_LOGIN/msp/* $WORKSPACE_WITHOUT_LOGIN/. && rm -r -f $WORKSPACE_WITHOUT_LOGIN/admin && rm -r -f $WORKSPACE_WITHOUT_LOGIN/msp"
+expect "password:"
+send "$password\r"
+interact
+wait
+
+general_delay
+}
+
+
+proc generate_orgx_peer1_admin_tls_msp {ORGX_PEER password MACHINE_69} {
+set WORKSPACE $ORGX_PEER/admin-tls-msp
+set WORKSPACE_WITHOUT_LOGIN /root/orgx-peer1/admin-tls-msp
+
+spawn scp -r ./materials/tls-cert/admin/ $WORKSPACE
+expect "password:"
+send "$password\r"
+interact
+wait
+
+general_delay
+
+spawn scp -r ./yaml/tls-msp/ $WORKSPACE
+expect "password:"
+send "$password\r"
+interact
+wait
+
+general_delay
+
+
+spawn ssh $MACHINE_69 "mv $WORKSPACE_WITHOUT_LOGIN/admin/* $WORKSPACE_WITHOUT_LOGIN/. && mv $WORKSPACE_WITHOUT_LOGIN/tls-msp/* $WORKSPACE_WITHOUT_LOGIN/. && rm -r -f $WORKSPACE_WITHOUT_LOGIN/admin && rm -r -f $WORKSPACE_WITHOUT_LOGIN/tls-msp"
+expect "password:"
+send "$password\r"
+interact
+wait
+
+general_delay
+}
+
+proc generate_orgx_peer1_msp {ORGX_PEER password MACHINE_69} {
+set WORKSPACE $ORGX_PEER/msp
+set WORKSPACE_WITHOUT_LOGIN /root/orgx-peer1/msp
+
+spawn scp -r ./materials/cert/orgx-peer1/ $WORKSPACE
+expect "password:"
+send "$password\r"
+interact
+wait
+
+general_delay
+
+spawn scp -r ./yaml/msp/ $WORKSPACE
+expect "password:"
+send "$password\r"
+interact
+wait 
+
+spawn ssh $MACHINE_69 "mv $WORKSPACE_WITHOUT_LOGIN/orgx-peer1/* $WORKSPACE_WITHOUT_LOGIN/. && mv $WORKSPACE_WITHOUT_LOGIN/msp/* $WORKSPACE_WITHOUT_LOGIN/. && rm -r -f $WORKSPACE_WITHOUT_LOGIN/orgx-peer1 && rm -r -f $WORKSPACE_WITHOUT_LOGIN/msp"
+expect "password:"
+send "$password\r"
+interact
+wait
+
+general_delay
+}
+
+
+proc generate_orgx_peer1_tls_msp {ORGX_PEER password MACHINE_69} {
+set WORKSPACE $ORGX_PEER/tls-msp
+set WORKSPACE_WITHOUT_LOGIN /root/orgx-peer1/tls-msp
+
+spawn scp -r ./materials/tls-cert/orgx-peer1/ $WORKSPACE
+expect "password:"
+send "$password\r"
+interact
+wait
+
+general_delay
+
+spawn scp -r ./yaml/tls-msp/ $WORKSPACE
+expect "password:"
+send "$password\r"
+interact
+wait  
+
+general_delay
+
+spawn ssh $MACHINE_69 "mv $WORKSPACE_WITHOUT_LOGIN/orgx-peer1/* $WORKSPACE_WITHOUT_LOGIN/. && mv $WORKSPACE_WITHOUT_LOGIN/tls-msp/* $WORKSPACE_WITHOUT_LOGIN/. && rm -r -f $WORKSPACE_WITHOUT_LOGIN/orgx-peer1 && rm -r -f $WORKSPACE_WITHOUT_LOGIN/tls-msp"
+expect "password:"
+send "$password\r"
+interact
+wait
+
+general_delay
+}
+
+generate_orgx_peer1_admin_msp $ORGX_PEER $password $MACHINE_69
+generate_orgx_peer1_admin_tls_msp $ORGX_PEER $password $MACHINE_69
+generate_orgx_peer1_msp $ORGX_PEER $password $MACHINE_69
+generate_orgx_peer1_tls_msp $ORGX_PEER $password $MACHINE_69

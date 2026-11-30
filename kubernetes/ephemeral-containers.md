@@ -1,0 +1,1 @@
+![Ephemeral containers](../assets/ephemeral-containers.jpg)

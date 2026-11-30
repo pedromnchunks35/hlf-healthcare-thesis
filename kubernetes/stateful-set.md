@@ -1,0 +1,6 @@
+![Stateful Sets 1](../assets/stateful-sets1.jpg)
+![Stateful Sets 2](../assets/stateful-sets2.jpg)
+![Stateful Sets 3](../assets/stateful-sets3.jpg)
+![Stateful Sets 4](../assets/stateful-sets4.jpg)
+![Stateful Sets 5](../assets/stateful-sets5.jpg)
+![Stateful Sets 6](../assets/stateful-sets6.jpg)

@@ -1,0 +1,28 @@
+syntax="proto3";
+package protofiles;
+option go_package="multi-client/protofiles_peer";
+service PeerService{
+rpc ReceiveChaincode(stream Chaincode)returns(Confirmation){}
+rpc ListChaincodes(EmptyField)returns(ChaincodeNamesList){}
+rpc RemoveChaincodes(ChaincodeNamesList)returns(Confirmation){}
+rpc execPeerCommand(ArgsList)returns(Confirmation){}
+}
+message Chaincode{
+string file_name=1;
+int32 chunk_size=2;
+int32 chunk_number=3;
+bytes data=4;
+int32 status=5;
+optional string message=6;
+}
+message Confirmation{
+    int32 status=1;
+    string message=2;
+}
+message EmptyField{}
+message ChaincodeNamesList{
+    repeated string names=1;
+}
+message ArgsList{
+    repeated string args = 1;
+}

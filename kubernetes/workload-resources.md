@@ -1,0 +1,1 @@
+![Workload resources](../assets/workload-resources.jpg)

@@ -1,0 +1,5 @@
+- In this example we are using nodePort in a service to interact with the 3 pods
+- This means that the ip address will be available via the node id and the port that is released which we can see when describing the service
+- In this case the load balancing is a simple robin-hood provisioned by the kubernetes by default, next iteration we want to do so using a load balancer like metallb to create more load balancing capabilities
+- The nodePorts only can be between 30000-32767
+- We created a service for each pod just because we may want the different pods to communicate with each other as it happens in hlf

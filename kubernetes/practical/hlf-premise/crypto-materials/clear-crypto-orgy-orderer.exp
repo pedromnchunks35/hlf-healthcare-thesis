@@ -1,0 +1,82 @@
+#!/usr/bin/expect -f
+set ORGY_ORDERER "/root/orgy-orderer"
+set password "h0sp1talSA"
+set MACHINE_70 "root@machine-2"
+
+spawn ssh $MACHINE_70 "rm -f -r  $ORGY_ORDERER/admin-msp/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait
+
+spawn ssh $MACHINE_70 "rm -f -r  $ORGY_ORDERER/admin-tls-msp/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait
+
+spawn ssh $MACHINE_70 "rm -f -r  $ORGY_ORDERER/msp/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait
+
+spawn ssh $MACHINE_70 "rm -f -r  $ORGY_ORDERER/tls-msp/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait
+
+spawn ssh $MACHINE_70 "rm -f -r  $ORGY_ORDERER/msp-other-orderers/orgx/msp/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait
+
+spawn ssh $MACHINE_70 "rm -f -r  $ORGY_ORDERER/msp-other-orderers/orgx/tls-msp/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait
+
+spawn ssh $MACHINE_70 "rm -f -r  $ORGY_ORDERER/msp-other-orderers/orgz/msp/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait
+
+spawn ssh $MACHINE_70 "rm -f -r  $ORGY_ORDERER/msp-other-orderers/orgz/tls-msp/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait
+
+
+spawn ssh $MACHINE_70 "rm -f -r  $ORGY_ORDERER/org/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait
+
+spawn ssh $MACHINE_70 "rm -f -r  $ORGY_ORDERER/other-orgs/orgx/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait
+
+spawn ssh $MACHINE_70 "rm -f -r  $ORGY_ORDERER/other-orgs/orgz/*"
+
+expect "password:"
+send "$password\r"
+interact
+wait

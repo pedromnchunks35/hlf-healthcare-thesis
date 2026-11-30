@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: orgy-peer1
+  labels:
+     # LABELS FOR CORRECT DETECTION IN MULTI-CLIENT
+      name-component: orgy-peer1
+      type-component: peer
+      ledger: orgy-peer1-couch
+      msp: OrgyMSP
+spec:
+  selector:
+    service: orgy-peer1
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7777
+      name: tcp
+    - protocol: TCP
+      port: 82
+      targetPort: 2000
+      name: tcp-peer-grpc-automation

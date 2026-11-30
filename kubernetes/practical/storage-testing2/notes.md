@@ -1,0 +1,2 @@
+# Info
+- This volumes experiment was not working because we tried to map the volume to the host and the filesystem of minikube is not the same as the local host filesystem because the nodes are created in a VM

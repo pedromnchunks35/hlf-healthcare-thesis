@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: form-chaincode-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      service: form-chaincode
+  template:
+    metadata:
+      labels:
+        service: form-chaincode
+    spec:
+      containers:
+        - name:  form-chaincode-container
+          image: pedrosilvamnchunks/form-chaincode:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+          env:
+            - name: CHAINCODE_ID
+              value: "form_1.0:017411e7ff38d59df18f6eb2400597ad3063040480a048bbf16f49915970f312"
+            - name: CHAINCODE_SERVER_ADDRESS
+              value: "0.0.0.0:80"
